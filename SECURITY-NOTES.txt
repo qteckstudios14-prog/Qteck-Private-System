@@ -1,0 +1,11 @@
+PRIVATE OWNER PACKAGE — DO NOT GIVE THIS PROJECT FOLDER OR ZIP TO THE RECIPIENT.
+
+Recipient distribution should be limited to:
+  1. The hosted /hud or /chat URL.
+  2. Their one-time invitation code.
+
+Keep .env, data/access.json, server.js, web/owner.html, and apps/ private.
+
+Browser activation binds the invitation to a random HttpOnly cookie in the first browser profile. It is not a hardware identity check. Reset from /owner to move access to a replacement browser. Revoke to disable access.
+
+The authorized browser still receives HTML/CSS/JS and can inspect it. True anti-copying requires sensitive functionality to remain server-side.

@@ -1,0 +1,4 @@
+.env
+data/access.json
+data/access.json.tmp
+node_modules/

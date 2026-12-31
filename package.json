@@ -1,0 +1,12 @@
+{
+  "name": "qteck-private-access",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private one-browser invite gate and owner whitelist for Qteck HUD and chat tools",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
