@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streamer Overlays</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:linear-gradient(#16233c,#101a17) fixed;color:#eef3f8;line-height:1.6;min-height:100vh}
+main{max-width:720px;margin:auto;padding:64px 20px;text-align:center}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.15}
+p{color:#b8c4d6;margin-top:14px}
+.btn{display:inline-block;margin-top:28px;padding:14px 28px;border-radius:12px;background:#55e07a;color:#0b1a10;font-weight:700;text-decoration:none}
+ul{list-style:none;padding:0;margin-top:44px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+li{background:rgba(12,16,24,.7);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px}
+li b{display:block}li span{color:#b8c4d6;font-size:14px}
+small{display:block;margin-top:40px;color:#8795a8}
+html{scroll-behavior:smooth;background:#101a17}
+nav{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;max-width:960px;margin:auto;padding:20px}
+nav a{color:#eef3f8;text-decoration:none;margin-left:18px}nav strong{font-size:18px}
+h2{margin-top:72px;font-size:28px}
+.screen{position:relative;aspect-ratio:16/9;margin-top:44px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(#5b8fd6 55%,#3f7a3a 55%);font-size:clamp(9px,2vw,14px)}
+.screen div{position:absolute;background:rgba(12,16,24,.78);border-radius:8px;padding:.5em 1em;text-align:left}
+ol{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}ol li{text-align:left}
+.steps li{padding:24px 18px}.steps i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:#55e07a;color:#0b1a10;font:800 24px system-ui}
+.steps b{font-size:20px;margin-bottom:6px}
+h3{margin-top:32px;text-align:left}.t{text-align:left}ol.t{list-style:decimal;padding-left:22px}p b{color:#eef3f8}
+ol.t li{background:none;border:0;padding:2px 0}ol.t li b{display:inline}
+.ex{text-align:left;margin-top:14px;padding:18px;border-radius:12px;background:#0b1018;border:1px solid #34475a}.ex span{display:block;margin-top:10px;color:#8795a8;font-size:13px}.ex code{display:block;padding:8px 10px;border-radius:8px;background:#182230;overflow-wrap:anywhere}
+ul.set{display:block;margin-top:8px;text-align:left}ul.set li{background:none;border:0;padding:3px 0;color:#b8c4d6}ul.set li b{display:inline;color:#eef3f8}
+</style></head><body><nav><strong>Streamer Overlays</strong><span><a href="#features">Features</a><a href="#how">How it works</a><a href="#settings">Settings</a><a href="https://qteck-private-system.onrender.com/hud">Open</a></span></nav>
+<main>
+<h1>Streamer Overlays</h1>
+<p>Open-source stream overlays for Minecraft SMPs.</p>
+<a class="btn" href="https://qteck-private-system.onrender.com/hud">Get started</a>
+<div class="screen" aria-label="Example"><div style="left:3%;top:5%">YourName</div><div style="left:3%;bottom:6%">Raiding bases</div><div style="left:36%;bottom:6%">100k per pearl · 2m per base</div></div>
+<h2 id="features">Features</h2>
+<ul style="margin-top:20px">
+<li><b>Your name and activity</b><span>Show who you are and what you are doing.</span></li>
+<li><b>Prices</b><span>Per pearl and per base, set by you.</span></li>
+<li><b>Auctions</b><span>Highest bid, bidder and countdown on screen.</span></li>
+<li><b>Works with OBS</b><span>Add it as a Browser Source.</span></li>
+<li><b>Backgrounds</b><span>Turn them on or off.</span></li>
+<li><b>Fireworks</b><span>Small bursts on top of the boxes.</span></li>
+</ul>
+<h2 id="how">How it works</h2>
+<p><b>Streamer Overlays puts boxes with your information on top of your Minecraft stream.</b> Your viewers see your name, what you are doing, your prices and your auctions. You change them on a settings page, and your stream updates by itself in a few seconds.</p>
+<h3>What you need</h3>
+<p class="t">A computer with OBS Studio or Streamlabs (free streaming programs), a web browser, and an invite code from the owner of this site.</p>
+<h3>Get your overlay link</h3>
+<ol class="t">
+<li><b>Get an invite code.</b> Ask the owner of this site. A code works once, for one browser.</li>
+<li><b>Press Get started</b> and type the code. Your settings page opens.</li>
+<li><b>Fill in your details:</b> your name, what you are doing, your price per pearl and your price per base.</li>
+<li><b>Press "Get OBS overlay link"</b> at the bottom right of the settings page and copy the link.</li>
+</ol>
+<h3>Add it in OBS</h3>
+<ol class="t">
+<li>Open OBS. At the bottom, find the <b>Sources</b> box and click <b>+</b>.</li>
+<li>Choose <b>Browser</b>. Name it <b>Overlay</b> and click <b>OK</b>.</li>
+<li>Delete the text in <b>URL</b> and paste your overlay link (Ctrl + V).</li>
+<li>Set <b>Width</b> to 1920 and <b>Height</b> to 1080, then click <b>OK</b>.</li>
+<li>In Sources, drag <b>Overlay</b> above your game so it sits on top.</li>
+</ol><div class="ex" aria-label="Example of the OBS settings"><strong>Example: OBS browser source settings</strong>
+<span>URL</span><code>https://qteck-private-system.onrender.com/overlay?pair=YOUR-OWN-CODE</code>
+<span>Width</span><code>1920</code><span>Height</span><code>1080</code></div>
+<h3>Add it in Streamlabs</h3>
+<ol class="t">
+<li>Open Streamlabs Desktop. In the <b>Sources</b> box, click <b>+</b>.</li>
+<li>Choose <b>Browser Source</b> and click <b>Add Source</b>. Name it <b>Overlay</b>.</li>
+<li>Paste your overlay link into <b>URL</b>.</li>
+<li>Set <b>Width</b> to 1920 and <b>Height</b> to 1080, then click <b>Done</b>.</li>
+<li>Drag <b>Overlay</b> above your game in the Sources list.</li>
+</ol><div class="ex" aria-label="Example of the Streamlabs settings"><strong>Example: Streamlabs browser source settings</strong>
+<span>URL</span><code>https://qteck-private-system.onrender.com/overlay?pair=YOUR-OWN-CODE</code>
+<span>Width</span><code>1920</code><span>Height</span><code>1080</code></div>
+<p class="t">Use the link in <b>one</b> program only. It works once, so to switch from OBS to Streamlabs, make a new link.</p>
+
+<h2 id="settings">How to use the settings page</h2>
+<p class="t">The settings page (the HUD) is where you control the overlay. <b>Type in a box or click a button</b>, and your stream changes in a few seconds. You do not need to touch OBS or Streamlabs again. Keep this page open while you stream.</p>
+<h3>Player</h3>
+<ul class="set"><li><b>Username</b>: the name shown on your stream.</li></ul>
+<h3>Sound</h3>
+<ul class="set"><li><b>Whoosh sound on popups</b>: tick it to hear a sound when a popup appears.</li><li><b>Volume</b>: 0 is silent, 100 is loudest.</li></ul>
+<h3>Pearl Cost</h3>
+<ul class="set"><li><b>Cost</b>: your price per pearl, for example 100k.</li><li><b>Quick switch</b>: click a button to change the price fast.</li><li><b>Your quick switches</b>: write one per line, like 100k | per base. The part before the line is the price it sets.</li></ul>
+<h3>Overlay look</h3>
+<ul class="set"><li><b>Price per base</b>: your second price. It stays hidden while this box is empty.</li><li><b>Backgrounds with fireworks</b>: turns the dark boxes and the fireworks on or off.</li></ul>
+<h3>Current Activity</h3>
+<ul class="set"><li><b>Your activities</b>: write one per line, for example Raiding bases.</li><li><b>Click an activity</b>: shows it on your stream.</li></ul>
+<h3>Discord / YouTube Popups</h3>
+<ul class="set"><li><b>Show popups automatically</b>: popups appear by themselves.</li><li><b>Every how many seconds</b>: the time between popups.</li><li><b>Seconds on screen each</b>: how long each one stays.</li><li><b>Discord text and YouTube text</b>: your links.</li><li><b>Show All Now, Discord, YouTube</b>: show a popup right away.</li></ul>
+<h3>Competition</h3>
+<ul class="set"><li><b>Names</b>: write one name per line.</li><li><b>Show List Now</b>: shows the list on stream.</li><li><b>Clear List</b>: deletes all the names.</li></ul>
+<h3>Auction</h3>
+<ul class="set"><li><b>Item being sold</b>: what you are auctioning.</li><li><b>Starting bid and Minimum bid increase</b>: where bidding starts, and how much higher each new bid must be.</li><li><b>Timer</b>: how many seconds it lasts.</li><li><b>Money sign</b>: the sign shown before the amount.</li><li><b>Start Auction</b>: begins it.</li><li><b>Bidder name, Their bid, Place Bid</b>: add each offer. A bid in the last 10 seconds adds 15 seconds.</li><li><b>+30 Seconds, End Now</b>: give more time or finish early.</li><li><b>Hide Auction</b>: removes it from the stream.</li></ul>
+<h3>Layout</h3>
+<ul class="set"><li><b>Drag the boxes</b>: move them where you want on your stream.</li><li><b>Reset Layout</b>: puts them back.</li></ul>
+<h3>Chat</h3>
+<ul class="set"><li><b>Empty box at the top right</b>: put your own chat on top of it in OBS or Streamlabs.</li></ul>
+<h3>Overlay link (bottom right button)</h3>
+<ul class="set"><li><b>Get OBS overlay link</b>: makes your link for OBS or Streamlabs. A new link stops the old one.</li></ul>
+<h3>If something does not work</h3>
+<p class="t"><b>Nothing changes on stream:</b> check that the settings page is still open.<br><b>It asks for a code again:</b> get a new invite code, then make a new OBS link.<br><b>Keep your link private:</b> never show your code or OBS link on stream.</p>
+<small>You need an invite code to use it. Not affiliated with Mojang or Microsoft.</small>
+</main></body></html>
